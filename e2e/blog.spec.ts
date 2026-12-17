@@ -256,4 +256,13 @@ test.describe("Modern Personal Blog & Portfolio E2E Test Suite", () => {
     expect(response?.status()).toBe(404);
     await expect(page.locator("main h1").first()).toContainText(/404|Page Not Found/i);
   });
+
+  test("11. Google Search Console verification file is served at site root", async ({ page }) => {
+    const response = await page.request.get("/googleec924a52dd157d89.html");
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("text/html");
+    expect(await response.text()).toBe(
+      "google-site-verification: googleec924a52dd157d89.html"
+    );
+  });
 });
